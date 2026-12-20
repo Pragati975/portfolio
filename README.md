@@ -2,7 +2,7 @@
 
 Personal portfolio of **Pragati Rani Gouda**, a B.Tech Computer Science student at Parala Maharaja Engineering College (PMEC), Brahmapur, Odisha (2024–2028). I build Android apps and AI/ML projects.
 
-**Live site:** https://YOUR-SITE.netlify.app <!-- replace with your Netlify or custom domain link -->
+**Live site:** https://pragati-gouda-portfolio.netlify.app/ <!-- replace with your Netlify or custom domain link -->
 
 <!-- Add a screenshot: save it as docs/home.png and uncomment -->
 <!-- ![Portfolio home page](docs/home.png) -->
