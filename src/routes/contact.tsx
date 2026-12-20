@@ -1,7 +1,7 @@
 import { ArrowLeft, Download, Mail, Phone, Send } from "lucide-react";
 import { FormEvent, useState } from "react";
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
-import resumeAsset from "@/assets/pragati-gouda-resume.pdf.asset.json";
+const resumeAsset = { url: "/Pragati-Rani-Gouda-Resume.pdf" };
 import { LINKS } from "@/lib/portfolio-data";
 import { contactSchema, type ContactErrors, type ContactField } from "@/lib/contact-validation";
 import { Footer } from "@/components/site/Contact";

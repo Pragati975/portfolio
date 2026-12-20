@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useState } from "react";
-import resumeAsset from "@/assets/pragati-gouda-resume.pdf.asset.json";
+const resumeAsset = { url: "/Pragati-Rani-Gouda-Resume.pdf" };
 import { LINKS } from "@/lib/portfolio-data";
 import { cn } from "@/lib/utils";
 

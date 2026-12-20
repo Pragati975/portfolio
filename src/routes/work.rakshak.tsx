@@ -6,7 +6,7 @@ import { Footer } from "@/components/site/Contact";
 import { CustomCursor } from "@/components/site/CustomCursor";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
 import { DisplayLines, Reveal, SectionLabel } from "@/components/site/primitives";
-import caseStudyAsset from "@/assets/rakshak-case-study.pdf.asset.json";
+const caseStudyAsset = { url: "/rakshak-case-study.pdf" };
 
 const TITLE = "RAKSHAK Case Study — Pragati Rani Gouda";
 const DESC =
