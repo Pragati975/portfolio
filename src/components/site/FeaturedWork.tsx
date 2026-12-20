@@ -1,12 +1,9 @@
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { ArrowDownAZ, ArrowUpRight, Radar, Repeat2, Bell, Search, Layers, Sparkles } from "lucide-react";
+import { ArrowDownAZ, ArrowUpRight, Radar, Repeat2, Bell, Search, Layers } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { Reveal, SectionLabel } from "./primitives";
-import { useServerFn } from "@tanstack/react-start";
-import { findRelevantProjects } from "@/lib/project-matcher.functions";
 import { EVENTVERSE } from "@/lib/portfolio-data";
-import { Button } from "@/components/ui/button";
 
 /* -------------------- RAKSHAK tactical visual -------------------- */
 function TacticalMap() {
@@ -340,15 +337,6 @@ function Panel({
 export function FeaturedWork() {
   const [filter, setFilter] = useState<"ALL" | ProjectKey>("ALL");
   const [sort, setSort] = useState<"featured" | "alphabetical" | "newest">("featured");
-  const [roleDescription, setRoleDescription] = useState("");
-  const [roleTouched, setRoleTouched] = useState(false);
-  const [matchState, setMatchState] = useState<
-    | { status: "idle" }
-    | { status: "loading" }
-    | { status: "success"; recommendations: { projectId: string; title: string; href: string; evidence: string[] }[] }
-    | { status: "error"; message: string }
-  >({ status: "idle" });
-  const findProjects = useServerFn(findRelevantProjects);
 
   const visibleProjects = [...PROJECTS]
     .filter((project) => filter === "ALL" || project.key === filter)
@@ -365,72 +353,6 @@ export function FeaturedWork() {
       <p className="mt-4 max-w-xl text-muted-foreground">
         Things I've built while learning how to build better things.
       </p>
-
-      <form
-        className="mt-10 grid gap-5 border-y border-border py-6 lg:grid-cols-[1fr_auto] lg:items-end"
-        aria-label="Find projects relevant to a role or challenge"
-        onSubmit={async (event) => {
-          event.preventDefault();
-          const description = roleDescription.trim();
-          if (description.length < 8) {
-            setMatchState({ status: "error", message: "Please add a little more detail (at least 8 characters)." });
-            return;
-          }
-          setMatchState({ status: "loading" });
-          try {
-            const result = await findProjects({ data: { roleDescription: description } });
-            if (!result.ok) {
-              setMatchState({ status: "error", message: result.error });
-              return;
-            }
-            setMatchState({ status: "success", recommendations: result.recommendations });
-          } catch (error) {
-            setMatchState({ status: "error", message: "The recommendations could not be loaded. Please try again." });
-          }
-        }}
-      >
-        <label className="block">
-          <span className="label-mono text-[10px] text-muted-foreground">PROJECT MATCHER / AI</span>
-          <span className="mt-2 block text-sm text-muted-foreground">Describe a role or technical challenge to find the most relevant published projects.</span>
-          <textarea
-            aria-label="Role or technical challenge"
-            value={roleDescription}
-            onChange={(event) => setRoleDescription(event.currentTarget.value)}
-            onBlur={() => setRoleTouched(true)}
-            maxLength={800}
-            minLength={8}
-            required
-            aria-invalid={roleTouched && roleDescription.trim().length < 8}
-            aria-describedby={roleTouched && roleDescription.trim().length < 8 ? "project-matcher-input-error" : "project-matcher-count"}
-            rows={3}
-            placeholder="e.g. Android engineer building offline-first task tools"
-            className="mt-4 w-full resize-y border-b border-border bg-transparent py-3 text-foreground outline-none placeholder:text-muted-foreground/60 focus:border-primary"
-          />
-          {roleTouched && roleDescription.trim().length < 8 && <span id="project-matcher-input-error" role="alert" className="mt-2 block text-sm text-destructive">Please add at least 8 characters.</span>}
-          <span id="project-matcher-count" className="mt-2 block text-right label-mono text-[9px] text-muted-foreground">{roleDescription.length}/800</span>
-        </label>
-        <Button type="submit" disabled={matchState.status === "loading"} className="min-h-11 rounded-full px-6 label-mono">
-          <Sparkles aria-hidden="true" className="h-4 w-4" />
-          {matchState.status === "loading" ? "FINDING MATCHES…" : "FIND PROJECTS"}
-        </Button>
-        <div className="lg:col-span-2" aria-live="polite" aria-atomic="true">
-          {matchState.status === "loading" && <p role="status" className="label-mono text-[10px] text-primary">COMPARING YOUR DESCRIPTION WITH PUBLISHED PROJECT DETAILS…</p>}
-          {matchState.status === "error" && <p role="alert" className="text-sm text-destructive">{matchState.message}</p>}
-          {matchState.status === "success" && matchState.recommendations.length === 0 && <p role="status" className="text-sm text-muted-foreground">No strong project match found in the published work.</p>}
-          {matchState.status === "success" && matchState.recommendations.length > 0 && (
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {matchState.recommendations.map((project) => (
-                <article key={project.projectId} className="border-l border-primary pl-4">
-                  <a href={project.href} className="display text-2xl text-foreground hover:text-primary">{project.title} <ArrowUpRight aria-hidden="true" className="inline h-4 w-4" /></a>
-                  <ul className="mt-3 space-y-2">
-                    {project.evidence.map((fact) => <li key={fact} className="text-sm leading-relaxed text-muted-foreground">{fact}</li>)}
-                  </ul>
-                </article>
-              ))}
-            </div>
-          )}
-        </div>
-      </form>
 
       <div className="mt-10 flex flex-col gap-4 border-y border-border py-4 sm:flex-row sm:items-center sm:justify-between">
         <div

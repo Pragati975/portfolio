@@ -1,6 +1,7 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useState } from "react";
+import resumeAsset from "@/assets/pragati-gouda-resume.pdf.asset.json";
 import { LINKS } from "@/lib/portfolio-data";
 import { cn } from "@/lib/utils";
 
@@ -67,6 +68,14 @@ export function Nav() {
               className="label-mono inline-flex items-center gap-1 text-muted-foreground transition-colors hover:text-primary"
             >
               LINKEDIN <ArrowUpRight className="h-3 w-3" />
+            </a>
+            <a
+              href={resumeAsset.url}
+              target="_blank"
+              rel="noreferrer"
+              className="label-mono inline-flex items-center gap-1 text-primary transition-colors hover:text-foreground"
+            >
+              RESUME <ArrowUpRight className="h-3 w-3" />
             </a>
           </div>
 
@@ -137,6 +146,9 @@ export function Nav() {
                 </a>
                 <a href={LINKS.linkedin} target="_blank" rel="noreferrer" className="label-mono text-primary">
                   LINKEDIN ↗
+                </a>
+                <a href={resumeAsset.url} target="_blank" rel="noreferrer" className="label-mono text-primary">
+                  RESUME ↗
                 </a>
                 <span className="label-mono text-muted-foreground">● OPEN TO OPPORTUNITIES</span>
               </div>
